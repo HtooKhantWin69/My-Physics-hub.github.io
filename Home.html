@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physics Homepage</title>
+
+<!-- Cute Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Nunito:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: #ffe7f3;
+        font-family: "Nunito", sans-serif;
+        overflow-x: hidden;
+    }
+
+    /* Floating Hearts Animation */
+    .heart {
+        position: fixed;
+        bottom: -20px;
+        color: #ffb8d9;
+        font-size: 20px;
+        animation: floatUp 8s infinite ease-in;
+        opacity: 0.7;
+        z-index: 9999;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) translateX(0); opacity: 0.9; }
+        50% { opacity: 0.6; }
+        100% { transform: translateY(-800px) translateX(30px); opacity: 0; }
+    }
+
+    /* Header */
+    header {
+        background: linear-gradient(135deg, #ff9acb, #ffa8e7);
+        color: white;
+        text-align: center;
+        padding: 30px;
+        font-size: 34px;
+        font-weight: 800;
+        border-radius: 0 0 30px 30px;
+        box-shadow: 0 5px 15px #ffb6df;
+        letter-spacing: 1px;
+    }
+
+    /* Navigation Bar */
+    nav ul {
+        list-style: none;
+        padding: 15px;
+        margin: 20px auto;
+        width: 85%;
+        background: #ffe1f2;
+        border-radius: 30px;
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        box-shadow: 0 5px 15px #ffc9e5;
+    }
+
+    nav a {
+        text-decoration: none;
+        background: #ffb7dd;
+        padding: 10px 20px;
+        border-radius: 20px;
+        color: white;
+        font-weight: 700;
+        transition: 0.3s;
+        box-shadow: 0 4px 10px #ffbadf;
+    }
+
+    nav a:hover {
+        background: #ff8ec8;
+        box-shadow: 0 5px 12px #ff9cd6;
+    }
+
+    /* Content Cards */
+    .container {
+        background: white;
+        width: 90%;
+        margin: 25px auto;
+        padding: 25px;
+        border-radius: 30px;
+        box-shadow: 0 6px 18px #ffcde8;
+        display: flex;
+        gap: 30px;
+    }
+
+    .letter {
+        flex: 1;
+        color: #5a5a5a;
+        font-size: 17px;
+        line-height: 1.7;
+    }
+
+    .letter h2 {
+        color: #ff64a8;
+        font-weight: 800;
+        margin-top: 0;
+        font-size: 26px;
+    }
+
+    .photo {
+        flex: 1;
+        text-align: center;
+        position: relative;
+    }
+
+    .photo img {
+        max-width: 100%;
+        border-radius: 25px;
+        box-shadow: 0 4px 14px #ffb8dc;
+        border: 4px solid #ffd5eb;
+    }
+
+    /* Sticker */
+    .sticker {
+        position: absolute;
+        top: -20px;
+        right: -10px;
+        width: 80px;
+        opacity: 0.9;
+    }
+
+    footer {
+        background: #ff9acb;
+        text-align: center;
+        padding: 25px;
+        color: white;
+        border-radius: 30px 30px 0 0;
+        box-shadow: 0 -5px 15px #ffc5e9;
+        margin-top: 40px;
+    }
+
+    footer h1 {
+        margin-bottom: 10px;
+    }
+
+</style>
+</head>
+
+<body>
+
+<!-- Floating Hearts (Soft Slow) -->
+<script>
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💗";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => { heart.remove(); }, 8000);
+    }
+
+    setInterval(createHeart, 1500);
+</script>
+
+<!-- Header -->
+<header>Welcome to My Physics Site ✨💗</header>
+
+<!-- Navigation -->
+<nav>
+    <ul>
+        <li><a href="Home.html">Home</a></li>
+        <li><a href="experiment 6.html">Experiment 6</a></li>
+        <li><a href="experiment 7.html">Experiment 7</a></li>
+        <li><a href="video.html">Video</a></li>
+        <li><a href="Quiz.html">Quiz</a></li>
+    </ul>
+</nav>
+
+<!-- Content Sections with Stickers -->
+<div class="container">
+    <div class="letter">
+        <h2>Physics 📘✨</h2>
+        <p>Physics is the scientific study of matter, its fundamental constituents, its motion and behavior through space and time, and the related entities of energy and force.[1] It is one of the most fundamental scientific disciplines.[2][3][4] A scientist who specializes in the field of physics is called a physicist.
+
+                Physics is one of the oldest academic disciplines.[5] Over much of the past two millennia, physics, chemistry, biology, and certain branches of mathematics were a part of natural philosophy, but during the Scientific Revolution in the 17th century, these natural sciences branched into separate research endeavors. Physics intersects with many interdisciplinary areas of research, such as biophysics and quantum chemistry, and the boundaries of physics are not rigidly defined. New ideas in physics often explain the fundamental mechanisms studied by other sciences[2] and suggest new avenues of research in these and other academic disciplines such as mathematics and philosophy.
+
+                Advances in physics often enable new technologies. For example, advances in the understanding of electromagnetism, solid-state physics, and nuclear physics led directly to the development of technologies that have transformed modern society, such as television, computers, domestic appliances, and nuclear weapons;[2] advances in thermodynamics led to the development of industrialization; and advances in mechanics inspired the development of calculus.</p>
+    </div>
+    <div class="photo">
+        <img src="Photo/Blog-Image-612x536.jpg">
+        
+    </div>
+</div>
+
+<div class="container">
+    <div class="letter">
+        <h2>History of Physics 📜🌸</h2>
+        <p>The word physics comes from the Latin physica ('study of nature'), which itself is a borrowing of the Greek φυσική (phusikḗ 'natural science'), a term derived from φύσις (phúsis 'origin, nature, property').[6][7][8]
+
+                Ancient astronomy
+                Main article: History of astronomy
+
+                Ancient Egyptian astronomy is evident in monuments like the ceiling of Senemut's tomb from the Eighteenth Dynasty of Egypt.
+                Astronomy is one of the oldest natural sciences. Early civilizations dating before 3000 BCE, such as the Sumerians, ancient Egyptians, and the Indus Valley Civilization, had a predictive knowledge and a basic awareness of the motions of the Sun, Moon, and stars. The stars and planets, believed to represent gods, were often worshipped. While the explanations for the observed positions of the stars were often unscientific and lacking in evidence, these early observations laid the foundation for later astronomy, as the stars were found to traverse great circles across the sky,[5] which could not explain the positions of the planets.
+
+                According to Asger Aaboe, the origins of Western astronomy can be found in Mesopotamia, and all Western efforts in the exact sciences are descended from late Babylonian astronomy.[9] Egyptian astronomers left monuments showing knowledge of the constellations and the motions of the celestial bodies,[10] while Greek poet Homer wrote of various celestial objects in his Iliad and Odyssey; later Greek astronomers provided names, which are still used today, for most constellations visible from the Northern Hemisphere.</p>
+    </div>
+    <div class="photo">
+        <img src="Photo/what-is-physics.jpg">
+        
+    </div>
+</div>
+
+<div class="container">
+    <div class="letter">
+        <h2>Plane Mirror Reflection </h2>
+        <p>A mirror is a reflective surface that does not allow the passage of light and instead bounces it off, thus producing an image. The most common mirrors are flat and called plane mirrors. These mirrors are made by putting a thin layer of silver nitrate or aluminium behind a flat piece of glass.
+
+                When you place an object in front of a mirror, you see an image of the same object in the mirror. The object is the source of the incident rays, and the image is formed by the reflected rays. An image formed by reflection may be real or virtual. A “real” image occurs when light rays actually intersect at the image, and become inverted, or turned upside down. A “virtual” image occurs when light rays do not actually meet at the image. Instead, you “see” the image because your eye projects light rays backward. You are fooled into seeing an image! A virtual image is right side up (upright).
+
+                In flat, or plane mirrors, the image is a virtual image, and is the same distance behind the mirror as the object is in front of the mirror. The image is also the same size as the object. These images are also parity inverted, which means they have a left-right inversion.</p>
+    </div>
+    <div class="photo">
+        <img src="Photo/reflected.jpg">
+        
+    </div>
+</div>
+
+<div class="container">
+    <div class="letter">
+        <h2>Concave Mirror 🔭💗</h2>
+        <p>Concave mirrors are used in a number of applications. They form upright, enlarged images, and are therefore useful in makeup application or shaving. They are also used in flashlights and headlights because they project parallel beams of light, and in telescopes because they focus light to produce greatly enlarged images.
+
+                The photograph above shows the grinding of the primary mirror in the Hubble space telescope. The Hubble Space Telescope is a reflecting telescope with a mirror approximately eight feet in diameter, and was deployed from the Space Shuttle Discovery on April 25, 1990.</p>
+    </div>
+    <div class="photo">
+        <img src="Photo/cc.jpg">
+       
+    </div>
+</div>
+
+<div class="container">
+    <div class="letter">
+        <h2>Image in a Concave Mirror 🌟✨</h2>
+        <p>Reflecting surfaces do not have to be flat. The most common curved mirrors are spherical. A spherical mirror is called a concave mirror if the center of the mirror is further from the viewer than the edges are. A spherical mirror is called a convex mirror if the center of the mirror is closer to the viewer than the edges are.
+
+                To see how a concave mirror forms an image, consider an object that is very far from the mirror so that the incoming rays are essentially parallel. For an object that is infinitely far away, the incoming rays would be exactly parallel. Each ray would strike the mirror and reflect according to the law of reflection (angle of reflection is equal to the angle of incidence). As long as the section of mirror is small compared to its radius of curvature, all the reflected rays will pass through a common point, called the focal point (f).</p>
+    </div>
+    <div class="photo">
+        <img src="Photo/c'.png">
+        
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <h1>NO(2) Basic Education High School Hpa-an</h1>
+    <div>
+        Zuzin Thant<br>
+        No.4, Nann Lone Kyine Street, Hpa-an, Kayin State<br>
+        zuzinthant2812010@gmail.com<br>
+        09963635954
+    </div>
+</footer>
+
+</body>
+</html>

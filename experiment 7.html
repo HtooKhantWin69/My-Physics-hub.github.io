@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Concave Mirror Step-by-Step Ray Diagram</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+  /* Global Styles */
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Quicksand', sans-serif;
+    max-width: 900px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #ffe0f0 0%, #fff0d9 100%);
+    color: #444;
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  .header {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    padding: 40px 20px;
+    text-align: center;
+    border-radius: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 6px 20px rgba(255,182,193,0.3);
+    border: 1px solid rgba(255,182,193,0.5);
+  }
+  .header h1 { 
+    margin:0; 
+    color:#ff6f91; 
+    font-size:2.8em; 
+    font-weight:700; 
+    text-shadow:0 2px 6px rgba(255,182,193,0.4); 
+  }
+  nav ul { 
+    list-style:none; 
+    padding:0; 
+    margin:20px 0 0; 
+    display:flex; 
+    justify-content:center; 
+    gap:1.8rem; 
+  }
+  nav a {
+    color:white; text-decoration:none; font-weight:500;
+    padding:12px 20px; border-radius:30px; 
+    background: linear-gradient(135deg,#ffafbd 0%,#ffc3a0 100%);
+    transition:all 0.3s ease; 
+    box-shadow:0 4px 10px rgba(255,182,193,0.3);
+  }
+  nav a:hover { 
+    transform:translateY(-3px); 
+    box-shadow:0 6px 15px rgba(255,182,193,0.4); 
+  }
+
+  /* Main Content */
+  .container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 10px 40px rgba(255,182,193,0.25);
+    margin-bottom: 30px;
+  }
+  h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: 600;
+    color: #ff6f91;
+    font-size: 1.9em;
+    position: relative;
+  }
+  h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, #ffafbd, #ffc3a0);
+    margin: 10px auto;
+    border-radius: 2px;
+  }
+
+  /* SVG Diagram */
+  svg {
+    width: 100%;
+    max-width: 750px;
+    height: 380px;
+    border: 3px dashed #ffafbd;
+    border-radius: 20px;
+    display: block;
+    margin: 0 auto 30px;
+    background: linear-gradient(135deg, #fff8f0 0%, #fff0f5 100%);
+    box-shadow: 0 8px 25px rgba(255,182,193,0.2);
+    transition: transform 0.3s ease;
+  }
+  svg:hover { transform: scale(1.02); }
+  text.label-text { font-size: 18px; font-weight: 600; user-select:none; fill:#ff6f91; }
+  path.mirror-arc { fill:none; stroke:#ff6f91; stroke-width:5; filter: drop-shadow(0 2px 4px rgba(255,182,193,0.3)); }
+  line.axis { stroke:#ffb6c1; stroke-width:2.5; }
+  line.mirror-mark { stroke:#ff6f91; stroke-width:3; }
+  line.image-arrow { stroke:#ff6f91; stroke-width:4; marker-end:url(#arrowhead-black); }
+
+  /* Tree object */
+  .tree { fill:none; stroke:none; }
+  .tree-trunk { fill:#d2691e; }
+  .tree-leaves { fill:#90ee90; }
+
+  /* Rays styles */
+  path.ray-incident { stroke:#ff6f91; stroke-width:3.5; fill:none; marker-end:url(#arrowhead-red); filter: drop-shadow(0 1px 3px rgba(255,111,145,0.5)); }
+  path.ray-reflected { stroke:#6a5acd; stroke-width:3.5; fill:none; marker-end:url(#arrowhead-blue); filter: drop-shadow(0 1px 3px rgba(106,90,205,0.5)); }
+  path.ray { opacity:0; }
+  path.visible { opacity:1; animation: drawRay 1s ease-in-out; }
+  @keyframes drawRay { 0% { stroke-dasharray:1000; stroke-dashoffset:1000; } 100% { stroke-dasharray:0; stroke-dashoffset:0; } }
+
+  /* Buttons */
+  .buttons { text-align:center; margin-bottom:40px; }
+  button {
+    cursor:pointer; font-size:16px; padding:14px 28px; margin:0 12px;
+    border:none; border-radius:30px;
+    background: linear-gradient(135deg,#ffafbd 0%,#ffc3a0 100%);
+    color:white; font-weight:600; user-select:none;
+    box-shadow:0 6px 20px rgba(255,182,193,0.3); transition: all 0.3s ease; position: relative; overflow:hidden;
+  }
+  button::before {
+    content:''; position:absolute; top:0; left:-100%; width:100%; height:100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); transition:left 0.5s;
+  }
+  button:hover::before { left:100%; }
+  button:hover:not(:disabled) { transform:translateY(-3px); box-shadow:0 10px 30px rgba(255,182,193,0.4); }
+  button:active:not(:disabled) { transform:translateY(0); }
+  button:disabled { background:#ffd1dc; cursor:not-allowed; box-shadow:none; }
+
+  /* Guide Text */
+  #guideText {
+    max-width: 750px; margin:0 auto;
+    border-left:6px solid #ffafbd;
+    background: linear-gradient(135deg,#fff8f0 0%,#fff0f5 100%);
+    padding:30px 35px; font-size:18px; border-radius:20px;
+    box-shadow:0 6px 20px rgba(255,182,193,0.1); user-select:none;
+    min-height:130px; display:flex; align-items:center; transition:all 0.3s ease;
+  }
+  #guideText:hover { box-shadow:0 10px 30px rgba(255,182,193,0.15); }
+
+  /* Footer */
+  footer { 
+    text-align:center; margin-top:50px; padding:25px; 
+    background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(12px); 
+    color:#ff6f91; border-radius:20px; box-shadow:0 8px 32px rgba(255,182,193,0.2); 
+    border:1px solid rgba(255,182,193,0.3); 
+  }
+  footer p { margin:0; font-size:14px; }
+  footer i { margin-right:8px; }
+
+  /* Responsive Design */
+  @media (max-width:768px) {
+    body { padding:10px; }
+    .header h1 { font-size:2.2em; }
+    nav ul { flex-direction:column; gap:1rem; }
+    .container { padding:20px; }
+    svg { height:320px; }
+    #guideText { font-size:16px; padding:25px; }
+    button { padding:12px 24px; margin:5px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1><i class="fas fa-atom"></i> Physics Interactive Lab</h1>
+    <nav>
+      <ul>
+        <li><a href="Home.html"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="experiment 6.html"><i class="fas fa-flask"></i> Experiment 6</a></li>
+        <li><a href="experiment 7.html"><i class="fas fa-microscope"></i> Experiment 7</a></li>
+        <li><a href="video.html">Video</a></li>
+        <li><a href="Quiz.html">Quiz</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="container">
+    <h2>Concave Mirror Ray Diagram: Object Beyond Center of Curvature (C)</h2>
+
+    <svg viewBox="0 0 600 320" role="img" aria-label="Concave mirror ray diagram with step by step ray drawing">
+      <defs>
+        <marker id="arrowhead-black" markerWidth="6" markerHeight="4" refX="6" refY="2" orient="auto" fill="#ff6f91">
+          <polygon points="0 0, 6 2, 0 4" />
+        </marker>
+        <marker id="arrowhead-red" markerWidth="6" markerHeight="4" refX="6" refY="2" orient="auto" fill="#ff6f91">
+          <polygon points="0 0, 6 2, 0 4" />
+        </marker>
+        <marker id="arrowhead-blue" markerWidth="6" markerHeight="4" refX="6" refY="2" orient="auto" fill="#6a5acd">
+          <polygon points="0 0, 6 2, 0 4" />
+        </marker>
+      </defs>
+
+      <!-- Principal Axis -->
+      <line x1="50" y1="280" x2="550" y2="280" class="axis" />
+
+      <!-- Concave mirror arc -->
+      <path class="mirror-arc" d="M 550 195 A 85 85 0 0 1 550 365" />
+
+      <!-- Mirror surface hash marks -->
+      <line class="mirror-mark" x1="545" y1="195" x2="550" y2="210" />
+      <line class="mirror-mark" x1="545" y1="225" x2="550" y2="240" />
+      <line class="mirror-mark" x1="545" y1="255" x2="550" y2="270" />
+      <line class="mirror-mark" x1="545" y1="285" x2="550" y2="300" />
+      <line class="mirror-mark" x1="545" y1="315" x2="550" y2="330" />
+      <line class="mirror-mark" x1="545" y1="345" x2="550" y2="360" />
+
+      <!-- Points on principal axis: O, C, F, P -->
+      <text x="100" y="295" class="label-text">O'</text>
+      <text x="325" y="310" class="label-text">C</text>
+      <text x="438" y="310" class="label-text">F</text>
+      <text x="550" y="310" class="label-text">P</text>
+
+      <!-- Object tree -->
+      <g class="tree">
+        <rect x="95" y="250" width="10" height="30" class="tree-trunk" />
+        <circle cx="100" cy="230" r="15" class="tree-leaves" />
+        <circle cx="90" cy="240" r="12" class="tree-leaves" />
+        <circle cx="110" cy="240" r="12" class="tree-leaves" />
+      </g>
+
+      <!-- Image arrow -->
+      <line x1="480" y1="280" x2="480" y2="248" class="image-arrow" />
+      <text x="465" y="244" class="label-text">I'</text>
+
+      <!-- Rays Step 1 -->
+      <path id="ray1-inc-1" d="M100 210 L550 210" class="ray ray-incident" />
+      <path id="ray1-ref-1" d="M550 210 L438 280" class="ray ray-reflected" />
+
+      <!-- Rays Step 2 -->
+      <path id="ray2-inc-2" d="M100 210 L438 280" class="ray ray-incident" />
+      <path id="ray2-ref-2" d="M438 280 L550 280" class="ray ray-reflected" />
+
+      <!-- Rays Step 3 -->
+      <path id="ray3-inc-3" d="M100 210 L325 280" class="ray ray-incident" />
+      <path id="ray3-ref-3" d="M325 280 L100 210" class="ray ray-reflected" />
+    </svg>
+
+    <div class="buttons">
+      <button id="prevBtn" disabled><i class="fas fa-arrow-left"></i> Previous Step</button>
+      <button id="nextBtn"><i class="fas fa-arrow-right"></i> Next Step</button>
+      <button id="resetBtn"><i class="fas fa-redo"></i> Reset</button>
+    </div>
+
+    <div id="guideText" aria-live="polite" aria-atomic="true">
+      Click "Next Step" to start the step-by-step demonstration of ray construction.
+    </div>
+  </div>
+
+
+
+  <script>
+    const steps = [
+      { rays:['ray1-inc-1'], text:'Step 1: Draw the incident ray from the top of the object (O\') parallel to the principal axis towards the mirror surface at P.' },
+      { rays:['ray1-ref-1'], text:'Step 2: Draw the reflected ray from the point of incidence (P) passing through the focal point (F).' },
+      { rays:['ray2-inc-2'], text:'Step 3: Draw the incident ray passing from the object (O\') through the focal point (F) to the mirror.' },
+      { rays:['ray2-ref-2'], text:'Step 4: Draw the reflected ray from mirror back parallel to the principal axis.' },
+      { rays:['ray3-inc-3'], text:'Step 5: Draw the incident ray from the object (O\') through the center of curvature (C), which reflects back along itself.' },
+      { rays:['ray3-ref-3'], text:'Step 6: The reflected ray retraces the incident ray since it strikes normal to the mirror surface.' },
+      { rays:[], text:'Step 7: The three reflected rays converge to form the image (I\') between C and F. The image is real, inverted, and smaller than the object.' }
+    ];
+
+    let currentStep = -1;
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const guideText = document.getElementById('guideText');
+
+    function showStep(step){
+      document.querySelectorAll('path.ray').forEach(el=>el.classList.remove('visible'));
+      for(let i=0;i<=step;i++){ steps[i].rays.forEach(rayId=>document.getElementById(rayId).classList.add('visible')); }
+      guideText.textContent = steps[step]? steps[step].text : '';
+      prevBtn.disabled = (step<=0);
+      nextBtn.disabled = (step>=steps.length-1);
+    }
+
+    function reset(){
+      currentStep=-1;
+      document.querySelectorAll('path.ray').forEach(el=>el.classList.remove('visible'));
+      guideText.textContent='Click "Next Step" to start the step-by-step demonstration of ray construction.';
+      nextBtn.disabled=false;
+      prevBtn.disabled=true;
+    }
+
+    nextBtn.addEventListener('click',()=>{ if(currentStep<steps.length-1){ currentStep++; showStep(currentStep); } });
+    prevBtn.addEventListener('click',()=>{ if(currentStep>0){ currentStep--; showStep(currentStep); } });
+    resetBtn.addEventListener('click',()=>{ reset(); });
+
+    reset();
+  </script>
+</body>
+</html>

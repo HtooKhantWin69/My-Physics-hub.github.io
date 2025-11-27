@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Plane Mirror</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+   /* Header/Blog Title */
+            .header {
+            background-image: url();
+            padding: 30px;
+            text-align: center;
+            background-position: center;
+            background-size: cover;
+  
+        }
+        /* Clear floats after the columns */
+            .row::after {
+            content: "";
+            display: table;
+             clear: both;
+        }
+
+  header {
+            background-color: #474646de;
+            background-image: ();
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #ddd;
+        }
+        
+  :root{
+    /* Palette */
+    --bg-1: #667eea;
+    --bg-2: #764ba2;
+    --accent: #0b63b6;
+    --accent-2: #42a5f5;
+    --incident: #e53935;
+    --reflected: #1e88e5;
+    --object: #2e7d32;
+    --image: #8e24aa;
+    --glass: rgba(255,255,255,0.92);
+    --muted: #8a8a8a;
+    --surface: #ffffff;
+    --shadow: 0 12px 36px rgba(12,24,50,0.12);
+    --ease: cubic-bezier(.2,.9,.3,1);
+  }
+  :root{
+    /* Cute pastel palette */
+    --bg-1: #ff9aa2;       /* soft pink */
+    --bg-2: #fad0c4;       /* light peach */
+    --accent: #ffb347;     /* pastel orange */
+    --accent-2: #ffdac1;   /* creamy pastel */
+    --incident: #ff6f91;   /* bright pink */
+    --reflected: #6fa3ff;  /* soft blue */
+    --object: #8ed081;     /* mint green */
+    --image: #c084fc;      /* lavender */
+    --glass: rgba(255,255,255,0.95);
+    --muted: #b0a8b9;      /* soft muted gray */
+    --surface: #ffffff;
+    --shadow: 0 12px 36px rgba(12,24,50,0.08);
+    --ease: cubic-bezier(.2,.9,.3,1);
+}
+body{
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(135deg,var(--bg-1),var(--bg-2));
+    color:#333;
+    padding:28px;
+    display:flex;
+    justify-content:center;
+}
+
+
+
+  /* Reset + base */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(135deg,var(--bg-1),var(--bg-2));
+    color:#1f2937;
+    padding:28px;
+    display:flex;
+    justify-content:center;
+  }
+
+  /* Layout */
+  .app{width:100%;max-width:1250px;display:flex;gap:20px;align-items:flex-start}
+  .sidebar{
+    width:320px;background:var(--glass);border-radius:14px;padding:18px;box-shadow:var(--shadow);max-height:86vh;overflow:auto;
+    border:1px solid rgba(255,255,255,0.4);
+    backdrop-filter: blur(6px);
+  }
+  .main{flex:1;background:linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.95));border-radius:14px;padding:18px;box-shadow:var(--shadow);border:1px solid rgba(12,24,50,0.04)}
+
+  /* Headline */
+  header.app-head{display:flex;align-items:center;gap:12px}
+  header.app-head h1{font-size:20px;color:var(--accent);margin:0;font-weight:700}
+  header.app-head .sub{color:var(--muted);font-size:13px}
+
+  /* Steps */
+  h2.section{color:var(--accent);font-size:14px;margin-bottom:10px}
+  .steps{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .steps li{
+    display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;background:linear-gradient(180deg,#fbfdff,#f3f8ff);
+    border:1px solid rgba(11,99,182,0.06);cursor:pointer;transition:transform .22s var(--ease), box-shadow .22s var(--ease);
+  }
+  .steps li:hover{transform:translateX(6px);box-shadow:0 10px 24px rgba(11,99,182,0.06)}
+  .steps li.active{background:linear-gradient(180deg,var(--accent),var(--accent-2));color:white;box-shadow:0 12px 28px rgba(11,99,182,0.18)}
+  .steps li::before{content:attr(data-step);min-width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#42a5f5;color:white;font-weight:700}
+
+  /* Controls */
+  .controls-row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:12px}
+  .btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:700;color:white;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 8px 22px rgba(11,99,182,0.14);transition:transform .18s var(--ease), box-shadow .18s var(--ease)}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(11,99,182,0.18)}
+  .btn.secondary{background:#fff;color:var(--accent);box-shadow:0 8px 18px rgba(3,3,3,0.06);border:1px solid rgba(11,99,182,0.06);font-weight:700}
+
+  /* toggles & legend */
+  .toggle{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+  .legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .legend-item{display:flex;gap:8px;align-items:center;font-size:13px}
+  .legend-swatch{width:24px;height:8px;border-radius:3px}
+
+  /* Progress */
+  .progress-row{display:flex;align-items:center;gap:12px;margin-top:14px}
+  .progress-bar{flex:1;height:12px;background:linear-gradient(180deg,#eef6ff,#f3f8ff);border-radius:999px;overflow:hidden;border:1px solid rgba(11,99,182,0.04)}
+  .progress-fill{height:100%;width:0;background:linear-gradient(90deg,#66bb6a,#43a047);transition:width .45s var(--ease)}
+  #progressText{min-width:56px;text-align:right;font-weight:800;color:var(--accent)}
+
+  /* Canvas */
+  .canvas-wrap{background:var(--surface);padding:14px;border-radius:12px;border:1px solid rgba(0,0,0,0.04);box-shadow:0 10px 30px rgba(2,6,23,0.06)}
+  svg{width:100%;height:auto;display:block}
+
+  /* info */
+  .info{margin-top:12px;background:linear-gradient(180deg,#fff,#fbfdff);padding:12px;border-radius:10px;border:1px solid rgba(0,0,0,0.04)}
+  .info table{width:100%;border-collapse:collapse;font-size:14px}
+  .info th,.info td{padding:8px;text-align:center;border:1px solid #f1f3f5}
+  .muted{color:var(--muted);font-size:13px}
+
+  /* Micro interactions on SVG objects */
+  circle.handle{cursor:grab;transition:transform .18s var(--ease), filter .18s var(--ease)}
+  circle.handle:active{cursor:grabbing;transform:scale(1.06)}
+  .glow{filter:url(#softGlow)}
+  .fade-in{opacity:0;transform:translateY(6px) scale(.994);transition:all .48s var(--ease)}
+  .visible{opacity:1;transform:none}
+
+  /* Focus outlines for accessibility */
+  .btn:focus,.steps li:focus{outline:3px solid rgba(66,165,245,0.18);outline-offset:4px}
+
+  /* Footer */
+  footer{position:fixed;left:0;right:0;bottom:12px;text-align:center;color:#fff;font-size:12px}
+
+  @media (max-width:980px){
+    .app{flex-direction:column;padding:10px}
+    .sidebar{width:100%}
+  }
+  
+</style>
+</head>
+<body>
+  <div class="header">
+  <header>
+        <nav>
+             <ul>
+        <li><a href="Home.html">Home</a></li>
+        <li><a href="experiment 6.html">Experiment 6</a></li>
+        <li><a href="experiment 7.html">Experiment 7</a></li>
+        <li><a href="video.html">Video</a></li>
+        <li><a href="Quiz.html">Quiz</a></li>
+    </ul>
+        </nav>
+    </header>
+  </div>
+  
+
+  <div class="app" role="application" aria-label="Plane mirror interactive pro">
+    <aside class="sidebar" aria-label="Steps and controls">
+      <h2 class="section"><i class="fas fa-list-ol" style="color:var(--accent)"></i> Experiment Steps</h2>
+
+      <ul class="steps" id="stepList" aria-label="Experiment steps">
+        <li class="active" data-step="1">Draw the vertical plane mirror line (M).</li>
+        <li data-step="2">Mark object point O and draw incident ray(s) (u) towards mirror.</li>
+        <li data-step="3">Mark point of incidence P where ray meets mirror.</li>
+        <li data-step="4">Draw normal at P (90° to mirror); measure angles.</li>
+        <li data-step="5">Verify angle of incidence = angle of reflection (i = r).</li>
+        <li data-step="6">Repeat for additional rays (optional).</li>
+        <li data-step="7">Extend reflected rays backwards (dashed) to locate I.</li>
+        <li data-step="8">Draw perpendiculars ON (u) and IV (v).</li>
+        <li data-step="9">Measure ON and IV; verify ON = IV (object distance = image distance).</li>
+      </ul>
+
+      <div class="controls-row" style="margin-top:12px">
+        <div style="display:flex;gap:8px;flex-direction:column">
+          <div style="display:flex;gap:8px">
+            <button id="reset" class="btn secondary" aria-label="Reset diagram">Reset</button>
+            <button id="nextStep" class="btn" aria-label="Next step">Next Step</button>
+          </div>
+
+          <div class="progress-row" style="margin-top:10px">
+            <div class="progress-bar" aria-hidden="true"><div id="progressFill" class="progress-fill"></div></div>
+            <div id="progressText">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:14px">
+        <div class="toggle"><input id="toggleConstruct" type="checkbox" checked> <label for="toggleConstruct">Show construction lines</label></div>
+        <div class="toggle" style="margin-top:8px"><input id="toggleGrid" type="checkbox"> <label for="toggleGrid">Show grid</label></div>
+      </div>
+
+      <h2 class="section" style="margin-top:14px"><i class="fas fa-palette" style="color:var(--accent)"></i> Legend</h2>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-swatch" style="background:var(--incident)"></div> Incident (u)</div>
+        <div class="legend-item"><div class="legend-swatch" style="background:var(--reflected)"></div> Reflected</div>
+        <div class="legend-item"><div class="legend-swatch" style="background:var(--object)"></div> Object (O)</div>
+        <div class="legend-item"><div class="legend-swatch" style="background:var(--image)"></div> Image (I)</div>
+      </div>
+
+      <p class="muted" style="margin-top:12px">Tip: drag the green object point (O) to see rays and measurements update live. Click a step to jump directly.</p>
+    </aside>
+  
+    <main class="main" aria-live="polite">
+      <header class="app-head" role="banner">
+        <h1><i class="fas fa-mirror" style="color:var(--accent)"></i> Plane Mirror </h1>
+        <div style="flex:1"></div>
+        <div class="sub"></div>
+      </header>
+      
+
+      <div class="canvas-wrap" role="img" aria-label="Ray diagram canvas">
+        <!-- Updated SVG with same geometry as before -->
+        <svg id="svg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrowInc" orient="auto" markerWidth="12" markerHeight="12" refX="9" refY="6">
+              <path d="M0,0 L9,6 L0,12 z" fill="var(--incident)"/>
+            </marker>
+            <marker id="arrowRef" orient="auto" markerWidth="12" markerHeight="12" refX="9" refY="6">
+              <path d="M0,0 L9,6 L0,12 z" fill="var(--reflected)"/>
+            </marker>
+            <filter id="softGlow">
+              <feGaussianBlur stdDeviation="2.5" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <pattern id="grid" patternUnits="userSpaceOnUse" width="40" height="40">
+              <path d="M 40 0 L 0 0 0 40" stroke="#eef7ff" stroke-width="1"/>
+            </pattern>
+          </defs>
+
+          <!-- Optional faint grid -->
+          <rect id="gridRect" x="0" y="0" width="1000" height="560" fill="transparent"></rect>
+
+          <!-- Mirror -->
+          <g id="mirrorGroup" class="fade-in visible">
+            <rect x="215" y="80" width="10" height="400" rx="3" fill="#f1f5f9"/>
+            <line x1="220" y1="80" x2="220" y2="480" stroke="#2b2b2b" stroke-width="4" />
+            <text x="236" y="96" font-size="14" fill="#222">M (plane mirror)</text>
+          </g>
+
+          <!-- Object (draggable) -->
+          <g id="objectGroup">
+            <line id="uLine" x1="700" y1="440" x2="220" y2="440" stroke="#999" stroke-width="2" opacity="0.95"/>
+            <text id="labelU" x="438" y="456" font-size="13" fill="#333">u</text>
+            <line x1="700" y1="380" x2="700" y2="440" stroke="#eee" stroke-width="2" />
+            <circle id="object" class="handle glow" cx="700" cy="380" r="9" fill="#2e7d32" stroke="#1b5e20" stroke-width="2" />
+            <text id="objectLabel" x="716" y="378" font-size="14" fill="#2e7d32">O</text>
+          </g>
+
+          <!-- Mirror incidence points -->
+          <g id="Pgroup" class="fade-in visible">
+            <circle id="P1" cx="220" cy="300" r="5" fill="#222"/>
+            <circle id="P2" cx="220" cy="350" r="5" fill="#222"/>
+            <circle id="P3" cx="220" cy="250" r="5" fill="#222"/>
+            <text x="232" y="298" font-size="13" fill="#222">P</text>
+          </g>
+
+          <!-- Normals -->
+          <g id="normalGroup" stroke="#999" stroke-width="2" stroke-dasharray="6,5" class="fade-in visible">
+            <line id="N1" x1="220" y1="300" x2="420" y2="300" />
+            <line id="N2" x1="220" y1="350" x2="420" y2="350" />
+            <line id="N3" x1="220" y1="250" x2="420" y2="250" />
+            <text id="labelN" x="430" y="305" font-size="13" fill="#333">N</text>
+          </g>
+
+          <!-- Incident rays -->
+          <g id="incidents" stroke-width="3" stroke-linecap="round">
+            <line id="inc1" stroke="var(--incident)" marker-end="url(#arrowInc)" x1="700" y1="380" x2="220" y2="300" />
+            <line id="inc2" stroke="var(--incident)" marker-end="url(#arrowInc)" x1="700" y1="380" x2="220" y2="350" />
+            <line id="inc3" stroke="var(--incident)" marker-end="url(#arrowInc)" x1="700" y1="380" x2="220" y2="250" />
+          </g>
+
+          <!-- Reflected rays -->
+          <g id="reflected" stroke-width="3" stroke-linecap="round">
+            <line id="ref1" stroke="var(--reflected)" marker-end="url(#arrowRef)" x1="220" y1="300" x2="540" y2="190" />
+            <line id="ref2" stroke="var(--reflected)" marker-end="url(#arrowRef)" x1="220" y1="350" x2="540" y2="260" />
+            <line id="ref3" stroke="var(--reflected)" marker-end="url(#arrowRef)" x1="220" y1="250" x2="540" y2="120" />
+          </g>
+
+          <!-- Backward dashed -->
+          <g id="backExt" stroke-width="2" stroke-linecap="round">
+            <line id="back1" stroke="var(--reflected)" stroke-dasharray="8,6" x1="220" y1="300" x2="60" y2="200" />
+            <line id="back2" stroke="var(--reflected)" stroke-dasharray="8,6" x1="220" y1="350" x2="60" y2="260" />
+            <line id="back3" stroke="var(--reflected)" stroke-dasharray="8,6" x1="220" y1="250" x2="60" y2="120" />
+          </g>
+
+          <!-- Image point -->
+          <g id="imageG">
+            <circle id="image" cx="60" cy="260" r="7" fill="var(--image)"/>
+            <text id="imageLabel" x="76" y="258" font-size="14" fill="var(--image)">I</text>
+            <line id="vLine" x1="60" y1="260" x2="220" y2="260" stroke="#999" stroke-width="2" />
+            <text x="120" y="276" font-size="13" fill="#333">v</text>
+          </g>
+
+          <!-- Angle arc & label (subtle) -->
+          <g id="angleG">
+            <path id="arc" d="" fill="none" stroke="#666" stroke-width="2"/>
+            <text id="angleLabel" x="300" y="312" font-size="13" fill="#333">i = r</text>
+          </g>
+
+          <!-- Eye -->
+          <g id="eye" transform="translate(700,80)">
+            <path d="M 60 30 Q 86 60 60 90 Q34 60 60 30 Z" fill="none" stroke="#222" stroke-width="2"/>
+            <circle cx="60" cy="60" r="6" fill="#111"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="info" id="infoBox" aria-live="polite">
+        <p id="measurements">Drag the green point to update. Use steps for a guided reveal.</p>
+        <table id="mtable" style="margin-top:8px">
+          <thead><tr><th>Measurement</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>Angle i (°)</td><td id="val_i">—</td></tr>
+            <tr><td>Angle r (°)</td><td id="val_r">—</td></tr>
+            <tr><td>Object distance ON = u (px)</td><td id="val_u">—</td></tr>
+            <tr><td>Image distance IV = v (px)</td><td id="val_v">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+
+<script>
+/* Minimal JS improvements for smoother UI animation & accessibility */
+
+const svg = document.getElementById('svg');
+const object = document.getElementById('object');
+const objectLabel = document.getElementById('objectLabel');
+const inc1 = document.getElementById('inc1'), inc2 = document.getElementById('inc2'), inc3 = document.getElementById('inc3');
+const ref1 = document.getElementById('ref1'), ref2 = document.getElementById('ref2'), ref3 = document.getElementById('ref3');
+const back1 = document.getElementById('back1'), back2 = document.getElementById('back2'), back3 = document.getElementById('back3');
+const image = document.getElementById('image'), imageLabel = document.getElementById('imageLabel');
+const uLine = document.getElementById('uLine'), vLine = document.getElementById('vLine');
+const val_i = document.getElementById('val_i'), val_r = document.getElementById('val_r'), val_u = document.getElementById('val_u'), val_v = document.getElementById('val_v');
+const measurements = document.getElementById('measurements');
+const progressFill = document.getElementById('progressFill'), progressText = document.getElementById('progressText');
+const stepsEls = Array.from(document.querySelectorAll('#stepList li'));
+const nextBtn = document.getElementById('nextStep'), resetBtn = document.getElementById('reset');
+const toggleConstruct = document.getElementById('toggleConstruct'), toggleGrid = document.getElementById('toggleGrid');
+const gridRect = document.getElementById('gridRect');
+
+const mirrorX = 220;
+const Pys = [300,350,250];
+
+function px(v){ return Number(v.toFixed(2)) }
+function deg(rad){ return +(rad * 180 / Math.PI).toFixed(2) }
+function norm(v){ const L = Math.hypot(v.x, v.y) || 1; return {x: v.x/L, y: v.y/L}; }
+
+function setXY(el, x,y){ el.setAttribute('x', x); el.setAttribute('y', y); }
+function setCircle(c, x,y){ c.setAttribute('cx', x); c.setAttribute('cy', y); }
+function setLine(l, x1,y1,x2,y2){ l.setAttribute('x1', x1); l.setAttribute('y1', y1); l.setAttribute('x2', x2); l.setAttribute('y2', y2); }
+function setText(t, x,y){ t.setAttribute('x', x); t.setAttribute('y', y); }
+
+let obj = {x:700, y:380};
+setCircle(object, obj.x, obj.y);
+setText(objectLabel, obj.x+16, obj.y-2);
+
+/* Update geometry */
+function updateAll(){
+  const objX = parseFloat(object.getAttribute('cx')), objY = parseFloat(object.getAttribute('cy'));
+  setLine(uLine, objX, objY+60, mirrorX, objY+60);
+  setText(document.getElementById('labelU'), (objX+mirrorX)/2 - 20, objY + 76);
+
+  const Pcoords = Pys.map(y=>({x:mirrorX,y}));
+
+  const incidents = [inc1, inc2, inc3], refs = [ref1, ref2, ref3], backs = [back1, back2, back3];
+
+  const rays = [];
+  for(let i=0;i<Pcoords.length;i++){
+    const P = Pcoords[i];
+    const d = {x: P.x - objX, y: P.y - objY};
+    const r = {x: -d.x, y: d.y}; // reflection for vertical mirror
+    const rn = norm(r);
+    const refEnd = {x: P.x + rn.x * 520, y: P.y + rn.y * 520};
+    const backEnd = {x: P.x - rn.x * 520, y: P.y - rn.y * 520};
+    setLine(incidents[i], objX, objY, P.x, P.y);
+    setLine(refs[i], P.x, P.y, refEnd.x, refEnd.y);
+    setLine(backs[i], P.x, P.y, backEnd.x, backEnd.y);
+    rays.push({P,d,r,refEnd,backEnd});
+  }
+
+  // intersection of two backwards for image
+  const A1 = lineFromPoints(rays[0].P, rays[0].backEnd);
+  const A2 = lineFromPoints(rays[2].P, rays[2].backEnd);
+  const Ipt = intersectLines(A1,A2);
+  let Ix = Ipt ? Ipt.x : 60; let Iy = Ipt ? Ipt.y : 260;
+  Ix = Math.max(12, Math.min(200, Ix)); Iy = Math.max(80, Math.min(480, Iy));
+  setCircle(image, Ix, Iy);
+  setText(imageLabel, Ix + 16, Iy - 2);
+  setLine(vLine, Ix, Iy, mirrorX, Iy);
+
+  // angles and distances
+  const d0 = rays[0].d;
+  const i_rad = Math.atan2(Math.abs(d0.y), Math.abs(d0.x));
+  const r_rad = i_rad;
+  val_i.textContent = deg(i_rad) + '°';
+  val_r.textContent = deg(r_rad) + '°';
+  const u = Math.abs(mirrorX - objX), v = Math.abs(mirrorX - Ix);
+  val_u.textContent = px(u) + ' px'; val_v.textContent = px(v) + ' px';
+  measurements.textContent = `O: (${px(objX)}, ${px(objY)}) — I: (${px(Ix)}, ${px(Iy)})`;
+}
+
+/* line helpers */
+function lineFromPoints(p1,p2){ const a = p2.y - p1.y, b = p1.x - p2.x, c = a*p1.x + b*p1.y; return {a,b,c}; }
+function intersectLines(L1,L2){ const D = L1.a * L2.b - L2.a * L1.b; if(Math.abs(D) < 1e-6) return null; const x = (L2.b * L1.c - L1.b * L2.c)/D; const y = (L1.a * L2.c - L2.a * L1.c)/D; return {x,y}; }
+
+/* Dragging */
+let dragging = false;
+object.addEventListener('pointerdown', e=>{ dragging=true; object.setPointerCapture(e.pointerId); object.style.transition='transform .08s'; });
+window.addEventListener('pointermove', e=>{ if(!dragging) return; const pt = screenToSVG(e.clientX, e.clientY); const minX = mirrorX + 40, maxX = svg.viewBox.baseVal.width - 60; const minY = 100, maxY = svg.viewBox.baseVal.height - 80; const cx = Math.max(minX, Math.min(maxX, pt.x)); const cy = Math.max(minY, Math.min(maxY, pt.y)); setCircle(object, cx, cy); setText(objectLabel, cx + 16, cy - 2); updateAll(); });
+window.addEventListener('pointerup', ()=>{ dragging=false; });
+
+function screenToSVG(clientX, clientY){ const pt = svg.createSVGPoint(); pt.x = clientX; pt.y = clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); }
+
+/* Steps & progress */
+let currentStep = 1;
+function setStep(n){
+  currentStep = n;
+  stepsEls.forEach((li,i)=> li.classList.toggle('active', i===n-1));
+  const pct = Math.round(((n-1)/(stepsEls.length-1))*100);
+  progressFill.style.width = pct + '%';
+  progressText.textContent = pct + '%';
+  // visibility adjustments (soft)
+  const lowOpacity = 0.06;
+  if(n === 1){
+    document.querySelectorAll('#inc1,#inc2,#inc3,#ref1,#ref2,#ref3,#back1,#back2,#back3,#image,#uLine,#vLine,#angleG,#eye').forEach(el=>el.style.opacity = lowOpacity);
+    measurements.textContent = 'Step 1: Mirror drawn.';
+  } else {
+    document.querySelectorAll('#inc1,#inc2,#inc3,#ref1,#ref2,#ref3,#back1,#back2,#back3,#image,#uLine,#vLine,#angleG,#eye').forEach(el=>el.style.opacity = 1);
+    if(n >= 2) measurements.textContent = 'Step 2: Object placed; incident ray(s) visible.';
+    if(n >= 5) measurements.textContent = 'Step 5: Angles visible (i = r).';
+    if(n >= 8) document.getElementById('mtable').style.display = 'table';
+  }
+}
+
+/* next & reset */
+nextBtn.addEventListener('click', ()=>{ if(currentStep < stepsEls.length) setStep(currentStep + 1); });
+resetBtn.addEventListener('click', ()=>{ setCircle(object,700,380); setText(objectLabel,716,378); updateAll(); setStep(1); });
+
+document.getElementById('stepList').addEventListener('click', e=>{ const li = e.target.closest('li'); if(!li) return; const idx = Array.from(document.querySelectorAll('#stepList li')).indexOf(li); if(idx >= 0) setStep(idx + 1); });
+
+toggleGrid.addEventListener('change', e=>{ gridRect.setAttribute('fill', e.target.checked ? 'url(#grid)' : 'transparent'); });
+toggleConstruct.addEventListener('change', e=>{
+  const on = e.target.checked;
+  document.querySelectorAll('#normalGroup line, #backExt line, #uLine, #vLine, #angleG path, #angleG text').forEach(el=> el.style.display = on ? '' : 'none');
+});
+
+/* initial draw */
+updateAll();
+setStep(1);
+window.addEventListener('load', ()=>{ document.querySelectorAll('#mirrorGroup, #Pgroup').forEach(el=> el.classList.add('visible')); });
+</script>
+</body>
+</div>
+</html>
