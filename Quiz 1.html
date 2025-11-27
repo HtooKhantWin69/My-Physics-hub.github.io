@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day4 - Cute Crossword</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: #fff0f5; /* pastel pink */
+        margin: 0;
+        padding: 0;
+    }
+
+    header {
+        background-color: #ff6f91;
+        color: white;
+        text-align: center;
+        padding: 1rem;
+        font-family: 'Fredoka One', cursive;
+        font-size: 2rem;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    nav ul {
+        list-style: none;
+        padding: 0;
+        margin: 0.5rem 0 0 0;
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s;
+    }
+
+    nav a:hover { color: #ffe0f0; }
+
+    .instructions {
+        text-align: center;
+        margin: 1rem auto;
+        font-size: 1.1rem;
+        max-width: 800px;
+        line-height: 1.6;
+        color: #333;
+    }
+
+    table {
+        margin: 0 auto;
+        border-collapse: collapse;
+    }
+
+    .crossword-box {
+        width: 40px;
+        height: 40px;
+        text-align: center;
+        border: 2px solid #ff69b4;
+        border-radius: 8px;
+        font-size: 1.2rem;
+        transition: all 0.2s;
+        outline: none;
+        background-color: #fff0f5;
+    }
+
+    .crossword-box:focus { background-color: #ffdde0; border-color: #ff3c7e; }
+    .correct { background-color: #a8e6cf !important; }
+    .wrong { background-color: #ff8a80 !important; }
+
+    button {
+        display: block;
+        margin: 1.5rem auto;
+        background-color: #ff6f91;
+        color: white;
+        border: none;
+        padding: 0.7rem 2rem;
+        font-size: 1.1rem;
+        font-weight: bold;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    button:hover { background-color: #ff4d72; }
+
+    .result-msg {
+        text-align: center;
+        font-size: 1.3rem;
+        font-weight: bold;
+        color: #ff6f91;
+        margin-top: 1rem;
+    }
+
+    input::-webkit-input-placeholder { color: #ff69b4; }
+    input::-moz-placeholder { color: #ff69b4; }
+    input:-ms-input-placeholder { color: #ff69b4; }
+    input:-moz-placeholder { color: #ff69b4; }
+</style>
+</head>
+<body>
+
+<header>
+     Physics Crossword 📝
+</header>
+
+<div class="instructions">
+Fill in the blanks with suitable words and apply these words to solve the Puzzle given below:<br><br>
+
+<strong>Across</strong><br>
+(1) An object having smooth reflecting surface is called -----------<br>
+(3) The angle of -------------- is equal to the angle of reflection<br>
+(4) The center of the ----------- of a concave (or) concave mirror is called its pole.<br>
+(7) Real and ----------- images can be formed by a concave mirror.<br>
+(8) A -------------- mirror is a spherical mirror with a reflecting surface that curves inward, like the inside of a bowl or a spoon.<br>
+(10) A ----------- mirror is a curved mirror where the reflective surface bulges outward, causing light rays to diverge or spread out.<br>
+(11) The ----------- of curvature is the radius of a circular arc that best approximates a curve at a given point.<br>
+(12) The principal axis is an imaginary line that passes through the center of curvature and the ----------- (center point) of both concave and convex mirrors.<br><br>
+
+<strong>Down</strong><br>
+(2) A ray of light is a path along which the light -----------.<br>
+(5) A beam of light is a ----------- of rays of light.<br>
+(6) A ray is represented by a straight line with an -----------.<br>
+(9) The image is as far behind the mirror as the object is in -----------.<br>
+(13) For a concave mirror, the center of curvature is in front of the reflecting surface, while for a convex mirror, it is ----------- the reflecting surface.<br>
+(14) The focal length is the ----------- between the focal plane and the lens's nodal point.<br>
+(15) The distance from the ----------- to the center of curvature is the radius of curvature of the surface.
+</div>
+
+<div>
+<table>
+<!-- KEEP YOUR FULL ORIGINAL 20 ROWS HERE -->
+<!-- Example snippet for first row -->
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><input type="text" maxlength="1" class="crossword-box" id="cell-1-5" placeholder="2"></td>
+<td></td>
+<td></td>
+<td></td>
+<td><input type="text" maxlength="1" class="crossword-box" id="cell-1-9" placeholder="8"></td>
+<td><input type="text" maxlength="1" class="crossword-box" id="cell-1-10" placeholder="8"></td>
+<td><input type="text" maxlength="1" class="crossword-box" id="cell-1-11" placeholder="8"></td>
+<td><input type="text" maxlength="1" class="crossword-box" id="cell-1-12" placeholder="8"></td>
+<td><input type="text" maxlength="1" class="crossword-box" id="cell-1-13" placeholder="8"></td>
+<td><input type="text" maxlength="1" class="crossword-box" id="cell-1-14" placeholder="8"></td>
+<td><input type="text" maxlength="1" class="crossword-box" id="cell-1-15" placeholder="8"></td>
+<td></td>
+<td></td>
+<td><input type="text" maxlength="1" class="crossword-box" id="cell-1-18" placeholder="15"></td>
+<td></td>
+<td><input type="text" maxlength="1" class="crossword-box" id="cell-1-20" placeholder="6"></td>
+</tr>
+<!--row2-->
+        <tr>
+        <td></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-2-3" placeholder="1"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-2-4" placeholder="1"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-2-5" placeholder="1,2"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-2-6" placeholder="1"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-2-7" placeholder="1"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-2-8" placeholder="1"></td>
+        <td></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-2-11" placeholder="5"></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-2-16" placeholder="13"></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-2-18" placeholder="15"></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-2-20" placeholder="6"></td>
+        </tr>
+        <!--row3-->
+        <tr>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-3-1" placeholder="9"></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-3-5" placeholder="2"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-3-6" placeholder="14"></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-3-11" placeholder="5"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-3-12" placeholder="10"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-3-13" placeholder="10"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-3-14" placeholder="10"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-3-15" placeholder="10"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-3-16" placeholder="10,13"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-3-17" placeholder="10"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-3-18" placeholder="15"></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-3-20" placeholder="6"></td>
+        </tr>
+        <!--row4-->
+        <tr>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-4-1" placeholder="9"></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-4-5" placeholder="2,7"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-4-6" placeholder="7,14"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-4-7" placeholder="7"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-4-8" placeholder="7"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-4-9" placeholder="7"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-4-10" placeholder="7"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-4-11" placeholder="7,5"></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-4-16" placeholder="13"></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-4-18" placeholder="15"></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-4-20" placeholder="20"></td>
+        </tr>
+        <!--row5-->
+        <tr>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-5-1" placeholder="9"></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-5-5" placeholder="2"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-5-6" placeholder="14"></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-5-11" placeholder="5"></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-5-16" placeholder="13"></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-5-18" placeholder="15"></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-5-20" placeholder="6"></td>
+        </tr>
+        <!--row6-->
+        <tr>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-6-1" placeholder="9"></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-6-5" placeholder="2"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-6-6" placeholder="14"></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-6-8" placeholder="12"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-6-9" placeholder="12"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-6-10" placeholder="12"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-6-11" placeholder="5,12"></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-6-16" placeholder="13"></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-6-18" placeholder="15"></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-6-20" placeholder="6"></td>
+        </tr>
+        <!--row7-->
+        <tr>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-7-1" placeholder="9"></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-7-6" placeholder="14"></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-7-11" placeholder="5"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-7-12" placeholder="3"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-7-13" placeholder="3"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-7-14" placeholder="3"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-7-15" placeholder="3"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-7-16" placeholder="3,13"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-7-17" placeholder="3"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-7-18" placeholder="3"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-7-19" placeholder="3"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-7-20" placeholder="6"></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        </tr>
+        <!--row8-->
+        <tr>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-8-6" placeholder="14"></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-8-11" placeholder="5"></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-8-20" placeholder="6"></td>
+        </tr>
+        <!--row9-->
+        <tr>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-9-6" placeholder="14"></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-9-8" placeholder="11"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-9-9" placeholder="11"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-9-10" placeholder="11"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-9-11" placeholder="11,5"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-9-12" placeholder="11"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-9-13" placeholder="11"></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-9-20" placeholder="6"></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        </tr>
+        <!--row10-->
+        <tr>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-10-6" placeholder="14"></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-10-11" placeholder="5"></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-10-13" placeholder="4"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-10-14" placeholder="4"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-10-15" placeholder="4"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-10-16" placeholder="4"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-10-17" placeholder="4"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-10-18" placeholder="4"></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-10-19" placeholder="4"></td>
+        </tr>
+        <!--row11-->
+        <tr>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><input type="text" maxlength="1" class="crossword-box" id="cell-11-11" placeholder="5"></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        </tr>
+
+<!-- Continue copying all remaining rows exactly as your original -->
+</table>
+</div>
+
+<button onclick="checkCrossword()">Check Answers ✅</button>
+<div class="result-msg" id="result-msg"></div>
+
+<script>
+function checkCrossword() {
+    const answers = {
+        "cell-1-5":"t",
+"cell-1-9":"c",
+"cell-1-10":"o",
+"cell-1-11":"n",
+"cell-1-12":"c",
+"cell-1-13":"a",
+"cell-1-14":"v",
+"cell-1-15":"e",
+"cell-1-18":"v",
+"cell-1-20":"a",
+"cell-2-3":"m",
+"cell-2-4":"i",
+"cell-2-5":"r",
+"cell-2-6":"r",
+"cell-2-7":"o",
+"cell-2-8":"r",
+"cell-2-11":"c",
+"cell-2-16":"b",
+"cell-2-18":"e",
+"cell-2-20":"r",
+"cell-3-1":"f",
+"cell-3-5":"a",
+"cell-3-6":"d",
+"cell-3-11":"o",
+"cell-3-12":"c",
+"cell-3-13":"o",
+"cell-3-14":"n",
+"cell-3-15":"v",
+"cell-3-16":"e",
+"cell-3-17":"x",
+"cell-3-18":"r",
+"cell-3-20":"r",
+"cell-4-1":"r",
+"cell-4-5":"v",
+"cell-4-6":"i",
+"cell-4-7":"r",
+"cell-4-8":"t",
+"cell-4-9":"u",
+"cell-4-10":"a",
+"cell-4-11":"l",
+"cell-4-16":"h",
+"cell-4-18":"t",
+"cell-4-20":"o",
+"cell-5-1":"o",
+"cell-5-5":"e",
+"cell-5-6":"s",
+"cell-5-11":"l",
+"cell-5-16":"i",
+"cell-5-18":"e",
+"cell-5-20":"w",
+"cell-6-1":"n",
+"cell-6-5":"l",
+"cell-6-6":"t",
+"cell-6-8":"p",
+"cell-6-9":"o",
+"cell-6-10":"l",
+"cell-6-11":"e",
+"cell-6-16":"n",
+"cell-6-18":"x",
+"cell-6-20":"h",
+"cell-7-1":"t",
+"cell-7-6":"a",
+"cell-7-11":"c",
+"cell-7-12":"i",
+"cell-7-13":"n",
+"cell-7-14":"c",
+"cell-7-15":"i",
+"cell-7-16":"d",
+"cell-7-17":"e",
+"cell-7-18":"n",
+"cell-7-19":"t",
+"cell-7-20":"e",
+"cell-8-6":"n",
+"cell-8-11":"t",
+"cell-8-20":"a",
+"cell-9-6":"c",
+"cell-9-8":"r",
+"cell-9-9":"a",
+"cell-9-10":"d",
+"cell-9-11":"i",
+"cell-9-12":"u",
+"cell-9-13":"s",
+"cell-9-20":"d",
+"cell-10-6":"e",
+"cell-10-11":"o",
+"cell-10-13":"s",
+"cell-10-14":"u",
+"cell-10-15":"r",
+"cell-10-16":"f",
+"cell-10-17":"a",
+"cell-10-18":"c",
+"cell-10-19":"e",
+"cell-11-11":"n",
+    };
+    let score = 0;
+    const total = Object.keys(answers).length;
+    for (const cellId in answers){
+        const inputElement = document.getElementById(cellId);
+        if(inputElement){
+            const userAnswer = inputElement.value.toLowerCase();
+            if(userAnswer === answers[cellId]){
+                inputElement.classList.add('correct');
+                inputElement.classList.remove('wrong');
+                score++;
+            } else {
+                inputElement.classList.add('wrong');
+                inputElement.classList.remove('correct');
+            }
+        }
+    }
+    document.getElementById('result-msg').textContent = `You got ${score} out of ${total} correct! 🎉`;
+}
+</script>
+</body>
+</html>

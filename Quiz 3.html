@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cute Fill in the Blank</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: #fff0f5; /* pastel pink background */
+        margin: 0;
+        padding: 0;
+    }
+
+    header {
+        background-color: #ff6f91;
+        color: white;
+        text-align: center;
+        padding: 1rem;
+        font-family: 'Fredoka One', cursive;
+        font-size: 2rem;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .container {
+        max-width: 800px;
+        margin: 2rem auto;
+        background-color: #ffe0f0;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        text-align: center;
+        color: #ff3c7e;
+        margin-bottom: 1.5rem;
+    }
+
+    .question {
+        margin-bottom: 1.5rem;
+        font-size: 1.1rem;
+        color: #333;
+        line-height: 1.6;
+    }
+
+    input.blank {
+        width: 150px;
+        padding: 0.5rem;
+        border: 2px solid #ff69b4;
+        border-radius: 10px;
+        font-size: 1rem;
+        outline: none;
+        transition: all 0.3s;
+        margin-left: 0.5rem;
+    }
+
+    input.blank:focus {
+        border-color: #ff3c7e;
+        background-color: #fff0f5;
+    }
+
+    button {
+        display: block;
+        margin: 1.5rem auto;
+        background-color: #ff6f91;
+        color: white;
+        border: none;
+        padding: 0.8rem 2rem;
+        font-size: 1.1rem;
+        font-weight: bold;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+        background-color: #ff4d72;
+    }
+
+    .result-msg {
+        text-align: center;
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #ff3c7e;
+        margin-top: 1rem;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    Fill in the Blank 💖
+</header>
+
+<div class="container">
+<h2>Physics Fill in the Blank</h2>
+
+<div class="question">
+1. An object having a smooth reflecting surface is called 
+<input type="text" class="blank" id="q1">
+</div>
+
+<div class="question">
+2. The angle of <input type="text" class="blank" id="q2"> is equal to the angle of reflection.
+</div>
+
+<div class="question">
+3. A spherical mirror with a reflecting surface that curves inward is called a <input type="text" class="blank" id="q3"> mirror.
+</div>
+
+<div class="question">
+4. The center of curvature and the <input type="text" class="blank" id="q4"> define the principal axis of a mirror.
+</div>
+
+<div class="question">
+5. In the plane mirror the <input type="text" class="blank" id="q5"> is same size as the object.
+</div>
+
+<button onclick="checkAnswers()">Check Answers ✅</button>
+
+<div class="result-msg" id="result-msg"></div>
+</div>
+
+<script>
+function checkAnswers() {
+    const answers = {
+        q1: "mirror",
+        q2: "incidence",
+        q3: "concave",
+        q4: "pole",
+        q5: "image"
+    };
+    let score = 0;
+    const total = Object.keys(answers).length;
+
+    for (const q in answers) {
+        const input = document.getElementById(q);
+        if (input.value.toLowerCase() === answers[q].toLowerCase()) {
+            input.style.backgroundColor = "#a8e6cf"; // light green
+            score++;
+        } else {
+            input.style.backgroundColor = "#ff8a80"; // light red
+        }
+    }
+
+    document.getElementById("result-msg").textContent = `You got ${score} out of ${total} correct! 🎉`;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson5 - Cute Matching Game</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fff0f5; /* pastel pink */
+    margin: 0;
+    padding: 0;
+  }
+
+  header {
+    background-color: #ff6f91;
+    text-align: center;
+    color: white;
+    padding: 1rem;
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+
+  .container1 {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    max-width: 1000px;
+    margin: 2rem auto;
+    gap: 1rem;
+  }
+
+  .box {
+    width: 45%;
+    background-color: #ffe0f0;
+    border-radius: 15px;
+    padding: 1rem;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    text-align: center;
+  }
+
+  h2 {
+    color: #ff3c7e;
+    margin-bottom: 1rem;
+  }
+
+  .item {
+    margin: 10px;
+    padding: 12px;
+    border-radius: 12px;
+    background-color: #ffd6e0;
+    cursor: grab;
+    font-weight: 500;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+
+  .item.dragging {
+    opacity: 0.6;
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  }
+
+  .dropzone {
+    margin: 10px 0;
+    padding: 12px;
+    border: 2px dashed #ff69b4;
+    border-radius: 12px;
+    min-height: 50px;
+    background-color: #ffe6f2;
+    transition: background-color 0.3s, border-color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .dropzone.correct {
+    background-color: #a8e6cf; /* light green */
+    border-color: #4caf50;
+    color: #0c0c0c;
+    font-weight: bold;
+  }
+
+  .dropzone.wrong {
+    background-color: #ff8a80; /* light red */
+    border-color: #ff1744;
+  }
+
+  #scoreboard {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #ff3c7e;
+    margin-top: 1rem;
+  }
+
+</style>
+</head>
+<body>
+
+<header>🌸 Cute Matching Game 🌸</header>
+
+<div class="container1">
+  <div class="box">
+    <h2>List A</h2>
+    <div class="item" draggable="true" data-match="iii">(a) In plane mirror the image is</div>
+    <div class="item" draggable="true" data-match="iv">(b) In concave mirror the object is at infinity</div>
+    <div class="item" draggable="true" data-match="v">(c) In concave mirror if the object is between F and P</div>
+    <div class="item" draggable="true" data-match="ii">(d) If the direction of ray's light is recersd</div>
+    <div class="item" draggable="true" data-match="i">(e) In concave mirror, when the object is at beyound</div>
+  </div>
+  <div class="box">
+    <h2>List B</h2>
+    <div class="dropzone" data-match="i" data-scored="false">(i) the image will be formed between C and F.</div>
+    <div class="dropzone" data-match="ii" data-scored="false">(ii) the light ray will travel along its original path. </div>
+    <div class="dropzone" data-match="iii" data-scored="false">(iii) same size a the object. </div>
+    <div class="dropzone" data-match="iv" data-scored="false">(iv) the image will be formed at F.</div>
+    <div class="dropzone" data-match="v" data-scored="false">(v)  the image will larger than the object.</div>
+  </div>
+</div>
+
+<audio id="correctSound" src="sound/correct-6033.mp3"></audio>
+<audio id="wrongSound" src="sound/buzzer-or-wrong-answer-20582.mp3"></audio>
+<p id="scoreboard">Score: 0</p>
+
+<script>
+const items = document.querySelectorAll('.item');
+const dropzones = document.querySelectorAll('.dropzone');
+const correctSound = document.getElementById('correctSound');
+const wrongSound = document.getElementById('wrongSound');
+const scoreboard = document.getElementById('scoreboard');
+let score = 0;
+
+items.forEach(item => {
+  item.addEventListener('dragstart', () => item.classList.add('dragging'));
+  item.addEventListener('dragend', () => item.classList.remove('dragging'));
+});
+
+dropzones.forEach(zone => {
+  zone.addEventListener('dragover', event => event.preventDefault());
+  zone.addEventListener('drop', () => {
+    const draggingItem = document.querySelector('.dragging');
+    if (!draggingItem) return;
+
+    if (zone.dataset.match === draggingItem.dataset.match) {
+      if (zone.dataset.scored === "false") {
+        score++;
+        scoreboard.textContent = `Score: ${score}`;
+        zone.dataset.scored = "true";
+        correctSound.currentTime = 0;
+        correctSound.play();
+      }
+      zone.appendChild(draggingItem);
+      zone.classList.add('correct');
+      draggingItem.setAttribute('draggable', 'false');
+    } else {
+      zone.classList.add('wrong');
+      wrongSound.currentTime = 0;
+      wrongSound.play();
+      setTimeout(() => zone.classList.remove('wrong'), 1000);
+    }
+  });
+});
+</script>
+
+</body>
+</html>
